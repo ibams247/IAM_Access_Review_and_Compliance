@@ -1,0 +1,35 @@
+IAM CAPSTONE PROJECT
+ACCESS REVIEW POLICY
+Version: 1.0
+Approved by: Project Manager
+Approval date: 2026-12-18
+Scope: Fictional IAM lab records only
+
+1. AUTHORITATIVE SOURCES
+Employee_Records.csv: employment status and department.
+User_Access_Records.csv: account status, assigned groups and last sign-in.
+
+2. AUTHORIZED DEPARTMENTAL GROUPS
+HR: HR-Team
+Finance: Finance-Team
+IT: IT-Support
+Sales: Sales-Team
+
+3. APPROVED REVIEW RULES
+R01: Verify appropriate departmental access for active employees.
+R02: Flag any enabled account belonging to a terminated employee.
+R03: Flag employees on leave for manual verification.
+R04: Flag incorrect departmental access for review.
+R05: Flag duplicate accounts for investigation.
+R06: Flag missing information for verification.
+R07: Flag accounts without a matching employee for investigation.
+R08: Flag accounts with last sign-in more than 90 days before the review date.
+
+4. HUMAN OVERSIGHT
+The agent may identify issues and recommend actions only.
+Do not disable accounts, delete records, modify permissions or alter source files.
+All remediation decisions require human approval.
+Use fictional records only. Do not access live systems or confidential information.
+
+5. REVIEW DATE
+Use 2026-12-18 as the proposed fixed review date for reproducible capstone runs, unless the project manager specifies another date.

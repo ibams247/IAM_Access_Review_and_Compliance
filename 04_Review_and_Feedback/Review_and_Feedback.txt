@@ -1,0 +1,65 @@
+IAM Capstone Project: Review and Feedback
+
+Prepared: 22 December 2026 Status: Retrospective review draft for
+project owner confirmation Scope: Fictional IAM data; AI-assisted
+analysis and human oversight.
+
+1. Run 1 review
+
+The first report reviewed 20 employee records and 23 unique user
+accounts. It identified 11 affected accounts and 12 findings: 12
+accounts were compliant, 3 non-compliant and 8 required verification.
+
+2. Review observations
+
+-   An enabled account for a terminated employee requires offboarding
+    follow-up.
+-   Wrong or additional departmental groups for active employees are
+    policy discrepancies.
+-   Multiple accounts for one employee may be legitimate; verify their
+    business purpose rather than automatically removing them.
+-   Department mapping alone does not authorize access for employees on
+    leave or terminated employees.
+-   Missing employee IDs, group data or sign-in dates must not be
+    guessed. Missing information and unmatched ownership may represent
+    separate control issues.
+-   Inactivity must be assessed using the fixed review date and the
+    strict greater-than-90-day threshold.
+
+3. Prompt V2 improvements
+
+Prompt V2 made the review method, classification precedence and counting
+rules explicit. It required independent evaluation without consulting
+Run 1 results, exact employee ID matching, clear evidence and policy
+references, and separate human verification and remediation approval. It
+also strengthened coverage and reconciliation requirements.
+
+4. Run 2 comparison
+
+Measure | Run 1 | Run 2 Employee records | 20 | 20 Accounts reviewed |
+23 | 23 Affected accounts | 11 | 11 Findings | 12 | 12 Compliant
+accounts | 12 | 12 Non-compliant accounts | 3 | 3 Requires Verification
+| 8 | 8
+
+Run 2 additionally reported 184 individual rule outcomes (23 accounts x
+8 checks). Matching aggregate results support consistency, but do not by
+themselves prove every individual finding is correct. The Run 2 work log
+reports source hash checks, coverage reconciliation and workbook
+calculation checks.
+
+5. Remaining limitations and next steps
+
+No live IAM system was accessed and no permissions were changed. HR and
+access-owner approvals were not supplied; unresolved cases remain open
+for verification. Future improvements include assigning owners,
+priorities and deadlines, testing edge cases and comparing individual
+rule outcomes against independently established expected results.
+
+6. Evidence and approval
+
+Sources: IAM_Access_Review_Run1.xlsx (Executive Summary, Audit Findings,
+Agent Work Log); PromptV2.txt; IAM_Access_Review_Run2.xlsx (Executive
+Summary, Audit Findings, Agent Work Log). This document is a
+retrospective summary prepared with AI assistance, not a contemporaneous
+feedback log or external approval. Project owner should review and
+confirm it before publication. Original audit reports remain unchanged.

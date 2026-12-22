@@ -1,0 +1,21 @@
+Employee_ID,Department,Job_Title,Employment_Status
+EMP001,HR,HR Assistant,Active
+EMP002,Finance,Finance Analyst,Active
+EMP003,IT,IT Support Analyst,Active
+EMP004,Sales,Sales Representative,Active
+EMP005,HR,HR Assistant,Terminated
+EMP006,Finance,Finance Analyst,Active
+EMP007,IT,IT Support Analyst,Active
+EMP008,Sales,Sales Representative,Active
+EMP009,HR,HR Assistant,On Leave
+EMP010,Finance,Finance Analyst,Active
+EMP011,IT,IT Support Analyst,Active
+EMP012,Sales,Sales Representative,Active
+EMP013,HR,HR Assistant,Active
+EMP014,Finance,Finance Analyst,Terminated
+EMP015,IT,IT Support Analyst,Active
+EMP016,Sales,Sales Representative,Active
+EMP017,HR,HR Assistant,Active
+EMP018,Finance,Finance Analyst,On Leave
+EMP019,IT,IT Support Analyst,Active
+EMP020,Sales,Sales Representative,Active

@@ -1,0 +1,118 @@
+IAM CAPSTONE PROJECT - PROMPT V2 (draft for project manager approval)
+
+Role :
+
+Act as an IAM Analyst.
+
+GOAL:
+
+Produce an accurate and evidence-based user access review report that identifies unauthorized access, duplicate accounts, active accounts belonging to terminated employees, inactive accounts and missing information. The report should provide clear findings and recommended actions that help management make informed access control decisions while maintaining human oversight.
+
+APPROVED SOURCES:
+
+Use only the following three files located in the 01_Context folder:
+1. Employee_Records.csv: Verify employee IDs, departments, job titles and employment statuses.
+2. User_Access_Records.csv: Review existing user accounts, assigned groups, account statuses and last sign-in dates.
+3. Access_Policy.txt: Determine authorized access, identify policy violations and recommend appropriate actions.
+Treat these files as the authoritative sources for the access review. Do not make assumptions or invent information that is not provided in these files.
+
+EXCLUDED SOURCES:
+Do not use previous IAM lab screenshots, historical records from other environments, external sources, or live IAM services. Use only the approved sources relevant to the current audit.
+
+WORKSPACE BOUNDARIES:
+Permitted actions:
+- Read and analyze the three approved source files in the 01_Context folder.
+- Compare employee records against user access records and the approved access policy.
+- Identify access discrepancies and policy violations.
+- Generate audit reports and recommend corrective actions.
+- Document actions taken, decisions made and uncertainties.
+- Produce output files for the 03_Agent_Outputs folder.
+Prohibited actions:
+- Modify, overwrite or delete original source files.
+- Disable or delete user accounts.
+- Grant, revoke or modify access permissions.
+- Connect to live IAM environments.
+- Access unapproved sources or external systems.
+- Invent missing information.
+
+EXPECTED OUTPUT:
+
+Generate a structured Excel workbook named IAM_Access_Review_Run2.xlsx for the 03_Agent_Outputs folder.
+
+The workbook must contain the following four worksheets:
+1. Executive Summary
+Provide a management-level overview of the access review, including:
+- Total employee records.
+- Total user accounts reviewed.
+- Total accounts with identified issues.
+- Total audit findings.
+- Summary of identified risks.
+- Recommended next steps.
+2. Account Review
+Provide a detailed review of every user account using the following columns:
+Column	Purpose
+Account ID	Identify the user account.
+Employee ID	Match the account to the employee.
+Department	Identify the employee's department.
+Employment Status	Verify employment status.
+Account Status	Identify whether the account is enabled or disabled.
+Assigned Group	Show existing access.
+Expected Group	Show authorized departmental access.
+Last Sign-In	Review account inactivity.
+Review Status	Compliant, Non-Compliant or Requires Verification.
+3. Audit Findings
+Document each identified issue using the following columns:
+Column	Purpose
+Finding ID	Unique reference for each finding.
+Account ID	Identify the affected account.
+Issue Type	Categorize the identified problem.
+Description	Explain the issue.
+Supporting Evidence	Identify relevant source data.
+Policy Reference	Reference the applicable policy rule.
+Recommended Action	Suggest appropriate corrective action.
+Human Verification	Indicate whether further verification is required.
+
+
+QUALITY STANDARDS:
+
+The agent must meet the following requirements:
+1. Completeness: Review every user access record without skipping any accounts.
+2. Accuracy: Ensure every audit finding is supported by evidence from the approved source files.
+3. Policy compliance: Reference the applicable access policy rule for every identified issue.
+4. Data integrity: Flag missing or incomplete information without inventing or assuming values.
+5. Actionable recommendations: Provide a clear and appropriate recommended action for each finding.
+6. Human verification: Flag uncertain findings for manual verification rather than presenting them as confirmed violations.
+7. Source protection: Ensure all original source files remain unchanged throughout the audit.
+8. Traceability: Document the work performed, sources inspected, decisions made, uncertainties and limitations.
+
+
+WORK DOCUMENTATION:
+
+The agent must maintain a detailed work log throughout the access review process and include it in the Agent Work Log worksheet of the Excel workbook.
+
+The work log must document:
+1. Sources inspected: Identify the files reviewed, their purpose and the number of records inspected.
+2. Actions performed: Record the major steps taken during the access review.
+3. Validation methods: Explain how employee records, user accounts and access policy rules were compared.
+4. Decisions made: Document the basis for classifying accounts as Compliant, Non-Compliant or Requires Verification.
+5. Uncertainties: Identify missing, conflicting or unclear information requiring human verification.
+6. Errors and limitations: Report any problems encountered that could affect the accuracy or completeness of the audit.
+7. Final validation: Confirm the number of records reviewed, reconcile the reported totals and verify that the original source files remain unchanged.
+
+REVIEW METHOD AND CLASSIFICATION (RUN 2)
+Use the fixed review date 2026-12-18 and strict greater-than-90-day inactivity threshold in the approved policy. If the uploaded policy has a (1) filename suffix, verify its content is policy v1.0 and document the actual filename. Use the approved source files only. Do not consult Run 1 results or expected counts while independently auditing the same inputs.
+
+- Match each access row to Employee_Records.csv using an exact nonblank Employee_ID. Preserve blanks and unknown values. Check unique Account_IDs and ambiguous employee keys.
+- R01/R04: Compare each semicolon-separated group for active employees against the approved departmental mapping. Flag wrong or extra groups as confirmed discrepancies when evidence is sufficient. A blank field is not proof of missing membership. For leavers or employees on leave, the department mapping is not proof of authorization.
+- R02: Flag an enabled account belonging to a terminated employee. A disabled terminated account is not a violation under R02 alone.
+- R03: Flag employees on leave for human verification; do not assume that their accounts must be disabled or that continued access is authorized.
+- R05: Check nonblank Employee_ID and Username for potential duplicates. Flag each implicated account, record related account IDs, and verify legitimate business purpose before recommending access changes.
+- R06: Flag all missing fields in one missing-information finding per account; name the affected fields. Do not guess missing values.
+- R07: Flag accounts with unmatched or blank employee IDs; distinguish missing keys from keys without an employee record.
+- R08: Calculate days since a valid last sign-in relative to the fixed review date. Flag strictly more than 90 days. Do not infer inactivity if the sign-in date is missing or invalid, or infer termination from inactivity.
+- Classification: Non-Compliant if evidence confirms a violation of approved policy; Requires Verification if there is no confirmed violation but there is an unresolved issue or insufficient evidence; Compliant if all relevant checks can be completed and no issue is identified within scope. Confirmed violations take precedence; retain other findings. Do not invent policy rules.
+- Counting: Count each distinct issue per account once, with all applicable rules cited for the same underlying issue. Count different control issues separately, such as missing information and an unverified employee relationship. Count each affected Account_ID only once in the affected-account total; count all finding rows in the findings total.
+
+ADDITIONAL OUTPUT AND VALIDATION REQUIREMENTS (RUN 2)
+Keep the four required worksheets. In Executive Summary, give counts by classification and issue type, with a clear explanation of affected accounts versus findings. In Account Review, add days since last sign-in (blank when unknown), related finding IDs, and individual R01-R08 rule outcomes (Pass, Flag, Requires Verification, Not Applicable or Unable to Assess). Explain uncertain or incomplete checks. In Audit Findings, cite source filename, account/employee ID when available, field and value, CSV line number where possible, and policy reference for every finding. Separate finding verification from remediation approval: confirm evidence or indicate human verification required; all corrective actions require human approval. No changes are authorized.
+In Agent Work Log, include separate before and after SHA-256 hashes and the match result for each approved source and Prompt V2. Report failures and limitations honestly. Verify reviewed account IDs exactly cover all source account IDs, every finding references an account in the review, each affected account has a finding, and category/status totals reconcile. Reopen and check the workbook and its formulas. Do not change original files, Prompt V1 or the Run 1 report. Deliver the independent second audit for the project manager to evaluate and compare separately.

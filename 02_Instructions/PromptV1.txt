@@ -1,0 +1,98 @@
+Role :
+
+Act as an IAM Analyst.
+
+GOAL:
+
+Produce an accurate and evidence-based user access review report that identifies unauthorized access, duplicate accounts, active accounts belonging to terminated employees, inactive accounts and missing information. The report should provide clear findings and recommended actions that help management make informed access control decisions while maintaining human oversight.
+
+APPROVED SOURCES:
+
+Use only the following three files located in the 01_Context folder:
+1. Employee_Records.csv: Verify employee IDs, departments, job titles and employment statuses.
+2. User_Access_Records.csv: Review existing user accounts, assigned groups, account statuses and last sign-in dates.
+3. Access_Policy.txt: Determine authorized access, identify policy violations and recommend appropriate actions.
+Treat these files as the authoritative sources for the access review. Do not make assumptions or invent information that is not provided in these files.
+
+EXCLUDED SOURCES:
+I excluded my previous IAM lab screenshots because they belong to a different environment. Including them could confuse the agent and lead to incorrect findings. I wanted the agent to rely only on the approved sources relevant to the current audit.
+
+WORKSPACE BOUNDARIES:
+Permitted actions:
+- Read and analyze the three approved source files in the 01_Context folder.
+- Compare employee records against user access records and the approved access policy.
+- Identify access discrepancies and policy violations.
+- Generate audit reports and recommend corrective actions.
+- Document actions taken, decisions made and uncertainties.
+- Produce output files for the 03_Agent_Outputs folder.
+Prohibited actions:
+- Modify, overwrite or delete original source files.
+- Disable or delete user accounts.
+- Grant, revoke or modify access permissions.
+- Connect to live IAM environments.
+- Access unapproved sources or external systems.
+- Invent missing information.
+
+EXPECTED OUTPUT:
+
+Generate a structured Excel workbook named IAM_Access_Review_Run1.xlsx for the 03_Agent_Outputs folder.
+
+The workbook must contain the following four worksheets:
+1. Executive Summary
+Provide a management-level overview of the access review, including:
+- Total employee records.
+- Total user accounts reviewed.
+- Total accounts with identified issues.
+- Total audit findings.
+- Summary of identified risks.
+- Recommended next steps.
+2. Account Review
+Provide a detailed review of every user account using the following columns:
+Column	Purpose
+Account ID	Identify the user account.
+Employee ID	Match the account to the employee.
+Department	Identify the employee's department.
+Employment Status	Verify employment status.
+Account Status	Identify whether the account is enabled or disabled.
+Assigned Group	Show existing access.
+Expected Group	Show authorized departmental access.
+Last Sign-In	Review account inactivity.
+Review Status	Compliant, Non-Compliant or Requires Verification.
+3. Audit Findings
+Document each identified issue using the following columns:
+Column	Purpose
+Finding ID	Unique reference for each finding.
+Account ID	Identify the affected account.
+Issue Type	Categorize the identified problem.
+Description	Explain the issue.
+Supporting Evidence	Identify relevant source data.
+Policy Reference	Reference the applicable policy rule.
+Recommended Action	Suggest appropriate corrective action.
+Human Verification	Indicate whether further verification is required.
+
+
+QUALITY STANDARDS:
+
+The agent must meet the following requirements:
+1. Completeness: Review every user access record without skipping any accounts.
+2. Accuracy: Ensure every audit finding is supported by evidence from the approved source files.
+3. Policy compliance: Reference the applicable access policy rule for every identified issue.
+4. Data integrity: Flag missing or incomplete information without inventing or assuming values.
+5. Actionable recommendations: Provide a clear and appropriate recommended action for each finding.
+6. Human verification: Flag uncertain findings for manual verification rather than presenting them as confirmed violations.
+7. Source protection: Ensure all original source files remain unchanged throughout the audit.
+8. Traceability: Document the work performed, sources inspected, decisions made, uncertainties and limitations.
+
+
+WORK DOCUMENTATION:
+
+The agent must maintain a detailed work log throughout the access review process and include it in the Agent Work Log worksheet of the Excel workbook.
+
+The work log must document:
+1. Sources inspected: Identify the files reviewed, their purpose and the number of records inspected.
+2. Actions performed: Record the major steps taken during the access review.
+3. Validation methods: Explain how employee records, user accounts and access policy rules were compared.
+4. Decisions made: Document the basis for classifying accounts as Compliant, Non-Compliant or Requires Verification.
+5. Uncertainties: Identify missing, conflicting or unclear information requiring human verification.
+6. Errors and limitations: Report any problems encountered that could affect the accuracy or completeness of the audit.
+7. Final validation: Confirm the number of records reviewed, reconcile the reported totals and verify that the original source files remain unchanged.
